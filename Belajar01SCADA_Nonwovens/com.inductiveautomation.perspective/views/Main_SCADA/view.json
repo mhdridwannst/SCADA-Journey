@@ -1,0 +1,472 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 942,
+      "width": 1233
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "LedDisplay"
+        },
+        "position": {
+          "height": 76,
+          "width": 338,
+          "x": 373,
+          "y": 300.5
+        },
+        "propConfig": {
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "publishInitial": false,
+                "tagPath": "[default]Speed_Roller"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.display.led-display"
+      },
+      {
+        "meta": {
+          "name": "Thermometer"
+        },
+        "position": {
+          "height": 215,
+          "rotate": {
+            "anchor": "0% -10%"
+          },
+          "width": 102,
+          "x": 178,
+          "y": 203
+        },
+        "propConfig": {
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "publishInitial": false,
+                "tagPath": "[default]Suhu Extruder"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "highBound": 350,
+          "intervals": [
+            {
+              "color": "#47A9E5",
+              "high": 25,
+              "low": 0
+            },
+            {
+              "color": "#B394EF",
+              "high": 75,
+              "low": 25
+            },
+            {
+              "color": "#DB3939",
+              "high": 100,
+              "low": 75
+            }
+          ]
+        },
+        "type": "ia.display.thermometer"
+      },
+      {
+        "meta": {
+          "name": "SimpleGauge"
+        },
+        "position": {
+          "height": 175,
+          "width": 300,
+          "x": 768,
+          "y": 258.5
+        },
+        "propConfig": {
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "publishInitial": false,
+                "tagPath": "[default]Tekanan_Line"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.chart.simple-gauge"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 32,
+          "width": 96,
+          "x": 483,
+          "y": 226
+        },
+        "props": {
+          "text": "Speed Roller"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label_0"
+        },
+        "position": {
+          "height": 32,
+          "width": 94,
+          "x": 879,
+          "y": 235
+        },
+        "props": {
+          "text": "Tekanan"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "height": 32,
+          "width": 129,
+          "x": 151,
+          "y": 145
+        },
+        "props": {
+          "text": "Suhu Extruder"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "NumericEntryField"
+        },
+        "position": {
+          "height": 37,
+          "width": 78,
+          "x": 492,
+          "y": 417.5
+        },
+        "propConfig": {
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Speed_Roller"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "Audio"
+        },
+        "position": {
+          "height": 55,
+          "width": 300,
+          "x": 601,
+          "y": 124
+        },
+        "propConfig": {
+          "props.play": {
+            "binding": {
+              "config": {
+                "expression": "{[System]Gateway/Alarming/Active and Unacked} \u003e 0"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "loop": true,
+          "source": "http://localhost:8088/alarm.mp3"
+        },
+        "type": "ia.display.audio"
+      },
+      {
+        "meta": {
+          "name": "NumericEntryField_0"
+        },
+        "position": {
+          "height": 32,
+          "width": 70,
+          "x": 178,
+          "y": 433
+        },
+        "propConfig": {
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Suhu Extruder"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "contextMenu": {
+            "style": {
+              "classes": "Title/Title"
+            }
+          },
+          "name": "Label_2"
+        },
+        "position": {
+          "height": 49,
+          "width": 431,
+          "x": 398,
+          "y": 57
+        },
+        "props": {
+          "text": "LINE PRODUKSI SPUNBOND 01 — SCADA MONITORING"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Pump"
+        },
+        "position": {
+          "height": 122,
+          "width": 124,
+          "x": 641.5,
+          "y": 621.5
+        },
+        "type": "ia.symbol.pump"
+      },
+      {
+        "meta": {
+          "name": "Motor"
+        },
+        "position": {
+          "height": 124,
+          "width": 134,
+          "x": 408.5,
+          "y": 628
+        },
+        "propConfig": {
+          "props.color": {
+            "binding": {
+              "config": {
+                "expression": "if({[default]Status_Mesin}, \"#2ECC71\", \"transparent\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.state": {
+            "binding": {
+              "config": {
+                "expression": "if({[default]Status_Mesin}, \"running\", \"default\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "appearance": "simple"
+        },
+        "type": "ia.symbol.motor"
+      },
+      {
+        "meta": {
+          "name": "Vessel"
+        },
+        "position": {
+          "height": 194,
+          "width": 316,
+          "x": 72,
+          "y": 595
+        },
+        "type": "ia.symbol.vessel"
+      },
+      {
+        "meta": {
+          "name": "Valve"
+        },
+        "position": {
+          "height": 137,
+          "rotate": {
+            "anchor": "-33% 50%"
+          },
+          "width": 160,
+          "x": 893,
+          "y": 606.5
+        },
+        "type": "ia.symbol.valve"
+      },
+      {
+        "meta": {
+          "name": "ToggleSwitch"
+        },
+        "position": {
+          "height": 36,
+          "width": 207,
+          "x": 159,
+          "y": 543.5
+        },
+        "propConfig": {
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Status_Mesin"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "label": {
+            "text": "MESIN ON / OFF"
+          }
+        },
+        "type": "ia.input.toggle-switch"
+      },
+      {
+        "meta": {
+          "name": "CylindricalTank"
+        },
+        "position": {
+          "height": 30,
+          "width": 30,
+          "x": 453,
+          "y": 564.5
+        },
+        "propConfig": {
+          "props.liquidColor": {
+            "binding": {
+              "config": {
+                "expression": "if({[default]Status_Mesin}, \"#2ECC71\", \"#E74C3C\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "liquidWarningColor": "#D2D2D2",
+          "value": 100,
+          "warningThreshold": 200
+        },
+        "type": "ia.display.cylindrical-tank"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": -28,
+      "y": 0
+    },
+    "props": {
+      "pipes": [
+        {
+          "appearance": "auto",
+          "end": "none",
+          "fill": "",
+          "flanges": true,
+          "lineVariant": "solid",
+          "name": "pipe_0",
+          "origin": {
+            "connections": [
+              {
+                "x": 658.87,
+                "y": 662.62
+              }
+            ],
+            "x": 530.79,
+            "y": 662.62
+          },
+          "start": "none",
+          "stroke": "",
+          "visible": true,
+          "width": 10
+        },
+        {
+          "appearance": "auto",
+          "end": "none",
+          "fill": "",
+          "flanges": true,
+          "lineVariant": "solid",
+          "name": "pipe_1",
+          "origin": {
+            "connections": [
+              {
+                "connections": [
+                  {
+                    "connections": [
+                      {
+                        "x": 936.02,
+                        "y": 682.84
+                      }
+                    ],
+                    "x": 871.12,
+                    "y": 682.84
+                  }
+                ],
+                "x": 871.12,
+                "y": 648.8
+              }
+            ],
+            "x": 748.12,
+            "y": 648.8
+          },
+          "start": "none",
+          "stroke": "",
+          "visible": true,
+          "width": 10
+        },
+        {
+          "appearance": "auto",
+          "end": "none",
+          "fill": "",
+          "flanges": true,
+          "lineVariant": "solid",
+          "name": "pipe",
+          "origin": {
+            "connections": [
+              {
+                "x": 419.1,
+                "y": 664.2
+              }
+            ],
+            "x": 274.28,
+            "y": 664.2
+          },
+          "start": "none",
+          "stroke": "",
+          "visible": true,
+          "width": 10
+        }
+      ]
+    },
+    "type": "ia.container.coord"
+  }
+}

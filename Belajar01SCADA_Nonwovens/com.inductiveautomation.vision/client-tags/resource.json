@@ -1,0 +1,16 @@
+{
+  "scope": "C",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "data.bin"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "mhdridwan",
+      "timestamp": "2026-12-30T13:46:48Z"
+    },
+    "lastModificationSignature": "eb393edaa125735f73c30a57ee3ae74e3c4c673b1d6d209bc1984ad930450c1e"
+  }
+}
